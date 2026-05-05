@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>OD Lotto Sport</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+<style>
+body{
+  font-family: monospace;
+  background:#f2f2f2;
+  padding:15px;
+}
+input,button{
+  padding:8px;
+  margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎟️ OD LOTTO SPORT</h2>
+
+<input id="cliente" placeholder="Cliente">
+
+<h3>Números</h3>
+<input id="numero" placeholder="12 34 56">
+<input id="tiempo" type="number" placeholder="T">
+<button onclick="agregar()">Agregar</button>
+
+<h3>PALET</h3>
+<input id="palet" placeholder="2354">
+<input id="cantidad" type="number" placeholder="Cantidad">
+<button onclick="agregarPalet()">Agregar</button>
+
+<div id="lista"></div>
+
+<h3>Total: $<span id="total">0.00</span></h3>
+
+<pre id="ticket"></pre>
+
+<script>
+let jugadas=[];
+let palets=[];
+
+function agregar(){
+ let n=numero.value.trim();
+ let t=parseFloat(tiempo.value);
+
+ if(!n || !t) return alert("Faltan datos");
+
+ n.split(/\s+/).forEach(num=>{
+  if(num.length==1) num="0"+num;
+  jugadas.push({n:num,t});
+ });
+
+ numero.value=""; tiempo.value="";
+ actualizar();
+}
+
+function agregarPalet(){
+ let p=palet.value.trim();
+ let c=parseInt(cantidad.value);
+
+ if(!p || !c) return alert("Faltan datos");
+
+ if(/^\d{4}$/.test(p)){
+  p=p.slice(0,2)+"-"+p.slice(2);
+ }
+
+ palets.push({p,c});
+
+ palet.value=""; cantidad.value="";
+ actualizar();
+}
+
+function actualizar(){
+ let html="";
+ let total=0;
+
+ jugadas.forEach(j=>{
+  html+=j.t+" "+j.n+"<br>";
+  total+=j.t*0.20;
+ });
+
+ palets.forEach(p=>{
+  html+=p.c+" "+p.p+"<br>";
+  total+=p.c;
+ });
+
+ document.getElementById("lista").innerHTML=html;
+ document.getElementById("total").innerText=total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
